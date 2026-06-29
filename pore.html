@@ -726,7 +726,7 @@
     function formatItem(key, perfectTargets, ownedKeys) {
       const item = parseKey(key);
       const isPerfect = perfectTargets[item.level] === item.stat;
-      const label = isPerfect ? `P${item.level}` : `L${item.level}:${item.stat}`;
+      const label = isPerfect ? `P${item.level}` : `I${item.level}:${item.stat}`;
       const classes = ["tag"];
       if (isPerfect) classes.push("perfect");
       if (ownedKeys.has(key)) classes.push("owned");

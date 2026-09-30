@@ -151,6 +151,33 @@
       color: rgba(238, 242, 250, .38);
     }
 
+    /* a shooting star now and then */
+    .meteor {
+      position: absolute;
+      top: 12%; left: 8%;
+      width: 90px; height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .9));
+      transform: rotate(18deg);
+      transform-origin: right center;
+      opacity: 0;
+      animation: meteor 9s ease-in 3s infinite;
+    }
+    @keyframes meteor {
+      0% { opacity: 0; translate: 0 0; }
+      2% { opacity: 1; }
+      8% { opacity: 0; translate: 220px 72px; }
+      100% { opacity: 0; translate: 220px 72px; }
+    }
+
+    /* phones: the card sits low, over the hills, so the sky and its moon get the top of the screen */
+    @media (max-width: 600px) and (min-height: 600px) {
+      body { align-items: end; }
+      main { margin: 0 16px calc(9vh + max(12px, env(safe-area-inset-bottom)) + 28px); }
+      .moon { top: max(36px, 8vh); right: auto; left: 16%; width: 68px; }
+      .forge { width: min(190px, 58%); margin-bottom: 12px; }
+      .meteor { top: 9%; left: 40%; }
+    }
+
     @media (max-height: 560px) {
       .hills { height: 16vh; }
       main { margin-block: 24px 64px; }
@@ -165,6 +192,7 @@
 </head>
 <body>
   <div class="sky" id="sky" aria-hidden="true">
+    <i class="meteor"></i>
     <svg class="moon" viewBox="0 0 12 12" shape-rendering="crispEdges">
       <path fill="#fff1c9" d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2z"/>
       <path fill="#e8d6a4" d="M3 3h2v2H3zM7 6h2v2H7zM4 8h1v1H4zM8 2h1v1H8z"/>
